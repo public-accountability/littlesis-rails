@@ -44,6 +44,5 @@ class SimilarEntitiesService
 
   def search_query
     q = @query.present? ? LsSearch.escape(@query) : @entity.generate_search_terms
-    "@!summary #{q}"
   end
 end

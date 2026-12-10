@@ -34,9 +34,9 @@ module EntityMatcher
 
       def blurb_keyword
         return nil if @test_case.keywords.blank?
-        return false if @match.entity.blurb.blank? && @match.entity.summary.blank?
+        return false if @match.entity.blurb.blank?
 
-        test_keywords = "#{@match.entity.blurb} #{@match.entity.summary}"
+        test_keywords = "#{@match.entity.blurb}"
                           .downcase
                           .gsub(/[[:punct:]]/, '')
                           .split(' ')
