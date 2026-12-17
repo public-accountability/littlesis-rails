@@ -20,7 +20,12 @@
             <div class="form-group form-group-sm">
               <b><%= label_tag(:name, "Display Name") %></b>
               <div>
-                <%= f.text_field(:name, required: true, size: 40) %>
+                <%= f.text_field(:name, required: true, size: 40, aria: { invalid: @document.errors[:name].any? }) %>
+                <% if @document.errors[:name].any? %>
+                  <div class="alert alert-danger mt-2" id="document_name_error" role="alert">
+                    <%= @document.errors.full_messages_for(:name).to_sentence %>
+                  </div>
+                <% end %>
               </div>
             </div>
 

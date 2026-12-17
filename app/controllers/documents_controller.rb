@@ -19,6 +19,8 @@ class DocumentsController < ApplicationController
       else
         redirect_to session.delete(:return_to)
       end
+    elsif @document.errors[:name].any?
+      render partial: 'edit_document', status: :unprocessable_entity
     else
       redirect_to edit_document_path(@document)
     end
