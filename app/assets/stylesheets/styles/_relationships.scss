@@ -272,4 +272,23 @@ div.entity-match-box {
   li {
     font-size: 14px;
   }
+
+  // Keep long URLs inside notes and goods. The table is already width: 100%;
+  // fixed layout gives those cells a bounded width so overflow-wrap can break them.
+  // https://css-tricks.com/snippets/css/prevent-long-urls-from-breaking-out-of-container/
+  table.relationship-details {
+    table-layout: fixed;
+    width: 100%;
+
+    td:first-child {
+      width: 11em;
+    }
+
+    td.relationship-detail-wrap {
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      word-break: break-word;
+      hyphens: auto;
+    }
+  }
 }

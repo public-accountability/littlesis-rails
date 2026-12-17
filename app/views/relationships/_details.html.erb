@@ -1,11 +1,11 @@
-<table class="table table-hover table-borderless table-condensed">
+<table class="table table-hover table-borderless table-condensed relationship-details">
   <!-- <caption>Details</caption> -->
   <!-- <thead></thead> -->
   <tbody>
     <% details.each do |detail| %>
       <tr>
         <td><strong><%= detail[0] %></strong></td>
-        <td><%= detail[1] %></td>
+        <td<% if %w[Notes Goods].include?(detail[0]) %> class="relationship-detail-wrap"<% end %>><%= detail[1] %></td>
       </tr>
     <% end %>
   </tbody>
