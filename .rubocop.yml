@@ -10,7 +10,7 @@ AllCops:
     - 'db/seeds.rb'
     - 'db/migrate/*.rb'
   TargetRubyVersion: 3.2
-  TargetRailsVersion: 7.1
+  TargetRailsVersion: 8.0
 
 Rails:
   Enabled: true
