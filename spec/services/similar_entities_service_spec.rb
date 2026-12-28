@@ -6,7 +6,7 @@ describe SimilarEntitiesService do
   end
 
   let(:search_terms) { "(*Human Being*) | (Human Being) | (Human * Being)" }
-  let(:search_query) { "@!summary #{search_terms}" }
+  let(:search_query) { search_terms }
 
   it 'sets per_page by default' do
     expect(SimilarEntitiesService.new(entity).per_page).to eq 5
@@ -18,7 +18,7 @@ describe SimilarEntitiesService do
   end
 
   it 'query can be customized' do
-    expect(Entity).to receive(:search).with("@!summary foo", kind_of(Hash)).once
+    expect(Entity).to receive(:search).with("foo", kind_of(Hash)).once
     SimilarEntitiesService.new(entity, query: 'foo').similar_entities
   end
 

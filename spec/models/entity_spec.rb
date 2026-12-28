@@ -702,7 +702,7 @@ describe Entity, :tag_helper do
     it 'calls Entity.search and generate_search_terms' do
       expect(entity).to receive(:generate_search_terms).once.and_return("(search terms)")
       expect(Entity).to receive(:search)
-                          .with("@!summary (search terms)", any_args).and_return(['response'])
+                          .with("(search terms)", any_args).and_return(['response'])
       expect(entity.similar_entities).to eq ['response']
     end
 

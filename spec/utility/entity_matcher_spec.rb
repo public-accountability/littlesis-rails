@@ -507,7 +507,7 @@ describe EntityMatcher, :sphinx do
         end
       end
 
-      describe 'searching blub and summary' do
+      describe 'searching blurb' do
         context 'does not have keyword in blurb' do
           let(:match_entity) do
             create(:entity_person, blurb: 'blah blah. not a very interesting match')
@@ -543,7 +543,7 @@ describe EntityMatcher, :sphinx do
           end
         end
 
-        context 'has keyword in summary' do
+        context 'has keyword only in summary' do
           let(:match_entity) do
             create(:entity_person, summary: 'i am into ruining the planet by extracting oil!')
           end
@@ -556,9 +556,11 @@ describe EntityMatcher, :sphinx do
           end
           let(:match) { EntityMatcher::TestCase::Person.new(match_entity) }
 
+          # The summary field is no longer used for keyword matching, so a
+          # keyword that only appears in the summary must not match.
           specify do
             expect(subject.new(test_case, match).result.common_relationship).to be false
-            expect(subject.new(test_case, match).result.blurb_keyword).to be true
+            expect(subject.new(test_case, match).result.blurb_keyword).to be false
           end
         end
       end
