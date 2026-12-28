@@ -11,7 +11,7 @@ module LittleSis
   class Application < Rails::Application
     config.littlesis = config_for(:littlesis)
 
-    config.load_defaults 7.0
+    config.load_defaults 7.1
 
     config.middleware.insert_before(Rack::Runtime, Rack::Rewrite) do
       r301     %r{^/(beginnerhelp|advancedhelp)$},        '/help'
