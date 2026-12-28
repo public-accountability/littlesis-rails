@@ -1,4 +1,4 @@
-require:
+plugins:
   - rubocop-rspec
   - rubocop-performance
   - rubocop-rails
@@ -10,7 +10,7 @@ AllCops:
     - 'db/seeds.rb'
     - 'db/migrate/*.rb'
   TargetRubyVersion: 3.2
-  TargetRailsVersion: 7.1
+  TargetRailsVersion: 8.0
 
 Rails:
   Enabled: true
@@ -151,5 +151,5 @@ RSpec/MultipleMemoizedHelpers:
 RSpec/StubbedMock:
   Enabled: False
 
-RSpec/Capybara/FeatureMethods:
+RSpec/Dialect:
   Enabled: False
