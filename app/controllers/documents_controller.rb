@@ -19,6 +19,18 @@ class DocumentsController < ApplicationController
       else
         redirect_to session.delete(:return_to)
       end
+    elsif @document.errors[:name].any?
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace(
+            "documents_edit_#{@document.id}",
+            partial: 'edit_document'
+          ), status: :unprocessable_entity
+        end
+        format.html do
+          render :edit, status: :unprocessable_entity
+        end
+      end
     else
       redirect_to edit_document_path(@document)
     end
