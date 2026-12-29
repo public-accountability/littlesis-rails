@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Style/RedundantSelf, Metrics/LineLength
+# rubocop:disable Style/RedundantSelf, Layout/LineLength
 # rubocop:disable Metrics/PerceivedComplexity, Metrics/CyclomaticComplexity, Metrics/AbcSize
 #
 # Two data classes EvaluationResult:Person and EvaluationResult:Org
@@ -296,5 +296,5 @@ module EntityMatcher
     end
   end
 end
-# rubocop:enable Style/RedundantSelf, Metrics/LineLength
+# rubocop:enable Style/RedundantSelf, Layout/LineLength
 # rubocop:enable Metrics/PerceivedComplexity, Metrics/CyclomaticComplexity, Metrics/AbcSize
