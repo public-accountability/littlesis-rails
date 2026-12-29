@@ -24,13 +24,14 @@ class Image < ApplicationRecord
     'image/svg+xml' => 'svg',
     'image/jpeg' => 'jpg',
     'image/jpg' => 'jpg',
-    'image/gif' => 'gif'
+    'image/gif' => 'gif',
+    'image/webp' => 'webp'
   }.freeze
 
   VALID_MIME_TYPES = MIME_TYPES.values.freeze
-  VALID_EXTENSIONS = %w[jpg jpeg svg png].to_set.freeze
+  VALID_EXTENSIONS = %w[jpg jpeg svg png webp].to_set.freeze
 
-  DATA_URL_PREFIX_REGEX = %r{image/(jpeg|jpg|png);base64}i
+  DATA_URL_PREFIX_REGEX = %r{image/(jpeg|jpg|png|webp);base64}i
 
   DEFAULT_FILE_TYPE = Rails.application.config.littlesis.fetch(:default_image_file_type, 'jpg')
 
@@ -123,7 +124,7 @@ class Image < ApplicationRecord
     head = Utility.head_request(url_or_path)
     raise RemoteImageRequestFailure unless head.is_a?(Net::HTTPSuccess)
 
-    mime_type = head['content-type'].downcase
+    mime_type = head['content-type'].downcase.split(';', 2).first.strip
 
     if MIME_TYPES.key?(mime_type)
       return MIME_TYPES.fetch(mime_type)

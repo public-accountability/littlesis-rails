@@ -194,6 +194,22 @@ describe Image, type: :model do
           .to eql 'png'
       end
 
+      it 'accepts webp uploads and link imports' do
+        expect(Image::VALID_EXTENSIONS).to include('webp')
+        expect(Image.file_ext_from('https://example.com/photo.webp')).to eql 'webp'
+        expect(Image.file_ext_from('/tmp/photo.webp')).to eql 'webp'
+        expect(Image::DATA_URL_PREFIX_REGEX).to match('image/webp;base64')
+      end
+
+      it 'retrieves webp from the content type when the url has no extension' do
+        url = 'https://cdn.example.com/images/123'
+        head = double('HTTP Response Double')
+        expect(head).to receive(:is_a?).with(Net::HTTPSuccess).and_return true
+        expect(head).to receive(:[]).with('content-type').and_return('image/webp; charset=binary')
+        expect(Utility).to receive(:head_request).with(url).and_return(head)
+        expect(Image.file_ext_from(url)).to eql 'webp'
+      end
+
       it 'returns extension from path' do
         expect(Image.file_ext_from('/some/tmp/image.jpg')).to eql 'jpg'
       end
